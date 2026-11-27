@@ -17,8 +17,8 @@ NuxtMR is a MIUI ROM download website that provides official ROM download servic
 - **国际化**: @nuxtjs/i18n (中文/English)
 - **样式**: CSS
 - **包管理器**: pnpm
-- **数据源**: JSON 文件 (Git Submodule)
-- **爬虫**: Python 脚本
+- **数据源**: [miroms](https://github.com/HegeKen/miroms) 导出的 JSON API (`https://api.miuier.com/api/v1`)
+- **爬虫**: Python 脚本（miroms 仓库 `scripts/`）
 
 ## 主要功能 | Features
 
@@ -46,10 +46,10 @@ NuxtMR/
 │   └── utils/           # 工具函数
 ├── i18n/                # 国际化配置
 ├── public/
-│   ├── MRData/          # Git Submodule - 数据和资源
-│   │   ├── assets/      # MDUI 组件和 JS 库
-│   │   ├── data/        # JSON 数据源
-│   │   └── scripts/     # Python 爬虫脚本
+│   ├── MRData/          # Git Submodule - 旧数据与资源（已迁移，见「数据更新」）
+│   │   ├── assets/      # MDUI 组件和 JS 库（旧版静态站点）
+│   │   ├── data/        # 旧 JSON 数据源（已迁至 miroms，仅作对照）
+│   │   └── scripts/     # Python 爬虫脚本（历史版本）
 │   └── images/          # 图片资源
 ├── nuxt.config.ts       # Nuxt 配置
 ├── package.json         # 项目依赖
@@ -108,11 +108,23 @@ pnpm run preview
 
 ## 数据更新 | Data Update
 
-项目使用 Git Submodule 管理数据，数据仓库为 [MRData](https://github.com/HegeKen/MRData)。
+> **数据源已迁移**：站点数据现由 [miroms](https://github.com/HegeKen/miroms) 数据仓库（MySQL → `api/v1`）提供，前端通过 `https://api.miuier.com/api/v1` 读取（见 `app/config/api.ts` 的 `BASE_URL`）。`public/MRData` 子模块里的 `data/` 已迁移并冻结，仅作迁移对照；`assets/`、`scripts/` 也转为历史保留，迁移路径对照见 [MRData README](https://github.com/HegeKen/MRData/blob/Nuxt3/README.md)。
+>
+> **Data source has been migrated**: the site data is now served by the [miroms](https://github.com/HegeKen/miroms) repository (MySQL → `api/v1`) and consumed from `https://api.miuier.com/api/v1` (see `BASE_URL` in `app/config/api.ts`). The `data/` folder in the `public/MRData` submodule has been migrated and frozen; `assets/` and `scripts/` there are kept for history. See the [MRData README](https://github.com/HegeKen/MRData/blob/Nuxt3/README.md) for the path mapping.
 
-The project uses Git Submodule for data management. The data repository is [MRData](https://github.com/HegeKen/MRData).
+更新数据的正确流程：
 
-更新数据：
+1. 在 miroms 仓库更新数据库 → `python3 scripts/exporter.py` 导出 → 部署 `api.miuier.com`（详见该仓库 README 与 `scripts/push.py`）。
+2. 本站无需改动数据文件；如需切换数据源，只改 `app/config/api.ts` 的 `BASE_URL`。
+
+How to update data:
+
+1. Update the database in the miroms repository → export with `python3 scripts/exporter.py` → deploy `api.miuier.com` (see its README and `scripts/push.py`).
+2. Nothing to change in this repo; to point at another data source, only `BASE_URL` in `app/config/api.ts` needs editing.
+
+子模块仍用于保留历史数据与资源，同步其最新提交：
+
+The submodule is kept for legacy data and assets; to sync its latest commits:
 
 ```bash
 cd public/MRData
@@ -124,11 +136,13 @@ git commit -m "Update MRData"
 
 ### Python 爬虫脚本 | Python Crawler Scripts
 
-爬虫脚本位于 `public/MRData/scripts/` 目录，用于自动抓取 ROM 信息。
+爬虫与导出脚本已统一到 [miroms](https://github.com/HegeKen/miroms) 仓库的 `scripts/` 目录，`public/MRData/scripts/` 为历史版本（与本仓库共用同一个 `miroms` 数据库）。
 
-Crawler scripts are located in `public/MRData/scripts/` directory, used for automatically fetching ROM information.
+Crawler and exporter scripts now live in `scripts/` of the [miroms](https://github.com/HegeKen/miroms) repository; `public/MRData/scripts/` is the historical version (sharing the same `miroms` database).
 
-安装脚本依赖：
+如需继续使用旧脚本，依赖安装方式不变：
+
+The legacy scripts still install their dependencies the same way:
 
 ```bash
 cd public/MRData/scripts
@@ -154,4 +168,6 @@ Contributions are welcome via Issues and Pull Requests!
 ## 链接 | Links
 
 - **网站**: https://roms.miuier.com
-- **数据仓库**: https://github.com/HegeKen/MRData
+- **数据 API**: https://api.miuier.com/api/v1
+- **数据仓库**: https://github.com/HegeKen/miroms
+- **旧数据仓库（已迁移）**: https://github.com/HegeKen/MRData
