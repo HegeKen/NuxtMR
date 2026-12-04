@@ -19,13 +19,13 @@
   },
   "devDependencies": {
     "@nuxtjs/device": "^4.0.0",
-    "@nuxtjs/i18n": "^10.6.0",
-    "@types/node": "^26.6.6",
-    "nuxt": "^4.6.4",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@types/node": "^26.6.11",
+    "nuxt": "^4.7.1",
     "sass": "^1.108.2",
-    "wrangler": "^4.162.0"
+    "wrangler": "^4.170.0"
   },
   "dependencies": {
-    "@nuxtjs/sitemap": "^9.1.0"
+    "@nuxtjs/sitemap": "^9.3.0"
   }
 }
