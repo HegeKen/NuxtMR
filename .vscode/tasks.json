@@ -62,6 +62,18 @@
 			"problemMatcher": []
 		},
 		{
+			"label": "run-MUTRSS",
+			"type": "shell",
+			"command": "python3",
+			"args": ["${workspaceFolder}/public/MRData/scripts/MUTRSS.py"],
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			},
+			"problemMatcher": []
+		},
+		{
 			"label": "run-MGCGetFastboot",
 			"type": "shell",
 			"command": "python3",
@@ -94,6 +106,7 @@
 				"run-OTAFormer",
 				"run-OTAFull",
 				"run-XFUFull",
+				"run-MUTRSS",
 				"run-MGCGetFastboot",
 				"run-getCurrentFastboot",
 				"run-findNewBranches"
